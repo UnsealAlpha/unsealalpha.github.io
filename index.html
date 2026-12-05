@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Financial Data Engineering Handbook | Unseal Alpha</title>
+<meta name="description" content="A practical introduction to SEC EDGAR, XBRL, financial statement standardization, data provenance and reliable fundamental stock research.">
+
+<style>
+:root {
+  --background: #f7f6f1;
+  --surface: #ffffff;
+  --text: #24332e;
+  --muted: #65736b;
+  --green: #087957;
+  --border: #dfe5dc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.8;
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 20px 24px;
+}
+
+nav {
+  max-width: 900px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brand {
+  font-weight: 750;
+  color: var(--green);
+  font-size: 21px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 64px 24px;
+}
+
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 18px 0;
+}
+
+h2 {
+  font-size: 25px;
+  line-height: 1.4;
+  margin-top: 40px;
+}
+
+.intro {
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(20px, 5vw, 42px);
+  margin-top: 40px;
+}
+
+a {
+  color: var(--green);
+  text-underline-offset: 4px;
+}
+
+.note {
+  padding: 20px;
+  background: #edf5ef;
+  border-left: 3px solid var(--green);
+  border-radius: 5px;
+  margin: 25px 0;
+}
+
+code {
+  background: #edf0ec;
+  padding: 3px 6px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 30px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <span class="brand">Unseal Alpha</span>
+    <a href="https://unsealalpha.com/">Official website</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="eyebrow">Open technical notes</div>
+
+<h1>Financial Data Engineering Handbook</h1>
+
+<p class="intro">
+A practical introduction to building reliable financial data
+systems for fundamental stock research, from original
+corporate disclosures to comparable financial metrics.
+</p>
+
+<article>
+
+<h2>1. Understanding SEC EDGAR</h2>
+
+<p>
+The Electronic Data Gathering, Analysis, and Retrieval
+system (EDGAR), operated by the United States Securities
+and Exchange Commission, provides access to corporate
+financial disclosures.
+</p>
+
+<p>
+Financial data engineers can use these disclosures to
+retrieve financial statements, annual reports, quarterly
+reports and other regulatory filings.
+</p>
+
+<p>
+Common filing types include:
+</p>
+
+<ul>
+  <li>10-K: annual reports.</li>
+  <li>10-Q: quarterly reports.</li>
+  <li>8-K: reports of specified current events.</li>
+  <li>20-F: annual reports for foreign private issuers.</li>
+</ul>
+
+<p>
+Official documentation:
+<a href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces">
+SEC EDGAR APIs
+</a>.
+</p>
+
+<h2>2. XBRL and structured financial data</h2>
+
+<p>
+XBRL, or eXtensible Business Reporting Language,
+provides a structured format for business and
+financial reporting.
+</p>
+
+<p>
+A financial fact cannot be interpreted correctly
+using its numerical value alone. Its accounting
+concept, reporting entity, period, unit and
+dimensional context are also essential.
+</p>
+
+<p>
+For example, a concept such as
+<code>us-gaap:Assets</code> must be interpreted
+within the context of the corresponding reporting
+entity and balance sheet date.
+</p>
+
+<div class="note">
+<strong>Key principle:</strong> structured data is not
+necessarily comparable data. Standardization requires
+additional accounting and economic interpretation.
+</div>
+
+<h2>3. As-reported versus standardized financial statements</h2>
+
+<p>
+As-reported financial statements preserve the
+presentation and accounting disclosures of the
+original corporate filing.
+</p>
+
+<p>
+Standardized financial statements aim to organize
+financial information into consistent economic
+categories to support comparison across companies
+and reporting periods.
+</p>
+
+<p>
+A reliable standardization process should preserve
+the relationship between standardized metrics and
+their original financial facts.
+</p>
+
+<h2>4. Financial data provenance</h2>
+
+<p>
+Every financial value should be traceable to its
+source whenever possible.
+</p>
+
+<p>
+Useful provenance information includes:
+</p>
+
+<ul>
+  <li>Reporting entity and filing accession number.</li>
+  <li>Original accounting concept.</li>
+  <li>Reporting period and unit of measurement.</li>
+  <li>Publication date and historical revision.</li>
+  <li>Calculation method for derived metrics.</li>
+</ul>
+
+<p>
+Preserving provenance makes financial data systems
+easier to audit, validate and maintain.
+</p>
+
+<h2>5. Missing values are not zero</h2>
+
+<p>
+An unavailable financial fact should not
+automatically be interpreted as zero.
+</p>
+
+<p>
+A company may report an economic activity using
+a different accounting concept, include it within
+another financial statement item, or omit a separate
+disclosure.
+</p>
+
+<p>
+Reliable financial systems must distinguish between
+reported zero values, unavailable data, demonstrated
+absence and non-applicable metrics.
+</p>
+
+<h2>6. From financial data to investment research</h2>
+
+<p>
+The purpose of financial data engineering is not
+simply to collect more numbers. It is to make
+financial information reliable, interpretable
+and useful.
+</p>
+
+<p>
+Financial statements, profitability ratios, returns
+on capital and valuation metrics form important
+foundations of fundamental stock analysis.
+</p>
+
+<p>
+The educational resources published by
+<a href="https://unsealalpha.com/">Unseal Alpha</a>
+explore these concepts from the perspective
+of independent value investors.
+</p>
+
+<h2>Further reading</h2>
+
+<ul>
+  <li>
+    <a href="https://unsealalpha.com/learn/concepts/financial-statements/">
+      Understanding financial statements
+    </a>
+  </li>
+  <li>
+    <a href="https://unsealalpha.com/learn/concepts/earnings-yield/">
+      Understanding earnings yield
+    </a>
+  </li>
+  <li>
+    <a href="https://unsealalpha.com/learn/concepts/free-cash-flow/">
+      Understanding free cash flow
+    </a>
+  </li>
+  <li>
+    <a href="https://unsealalpha.com/learn/">
+      Value Investing Academy
+    </a>
+  </li>
+  <li>
+    <a href="https://www.sec.gov/edgar/search/">
+      SEC EDGAR Search
+    </a>
+  </li>
+  <li>
+    <a href="https://www.xbrl.org/">
+      XBRL International
+    </a>
+  </li>
+</ul>
+
+</article>
+</main>
+
+<footer>
+  Published by
+  <a href="https://unsealalpha.com/">Unseal Alpha</a>.
+  Educational and technical documentation.
+</footer>
+
+</body>
+</html>
